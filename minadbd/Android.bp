@@ -21,8 +21,6 @@ cc_defaults {
 
     cflags: [
         "-DADB_HOST=0",
-        "-Wall",
-        "-Werror",
     ],
 
     include_dirs: [
