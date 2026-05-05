@@ -17,7 +17,6 @@
 #include <stddef.h>
 #include <stdio.h>
 
-#include <functional>
 #include <map>
 #include <memory>
 #include <string>
@@ -426,9 +425,9 @@ TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenu) {
       KeyCode::DOWN,
       KeyCode::ENTER,
   });
-  ASSERT_EQ(3u, ui_->ShowMenu(HEADERS, ITEMS, 3, true,
-                              std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+  ASSERT_EQ(3u, ui_->ShowMenu(HEADERS, ITEMS, 3, true, [this](int key, bool visible) {
+    return ui_->KeyHandler(key, visible);
+  }));
 
   ui_->SetKeyBuffer({
       KeyCode::UP,
@@ -438,9 +437,9 @@ TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenu) {
       KeyCode::UP,
       KeyCode::ENTER,
   });
-  ASSERT_EQ(2u, ui_->ShowMenu(HEADERS, ITEMS, 0, true,
-                              std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+  ASSERT_EQ(2u, ui_->ShowMenu(HEADERS, ITEMS, 0, true, [this](int key, bool visible) {
+    return ui_->KeyHandler(key, visible);
+  }));
 }
 
 TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenu_NotMenuOnly) {
@@ -452,8 +451,7 @@ TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenu_NotMenuOnly) {
   });
   ASSERT_EQ(static_cast<size_t>(kMagicAction),
             ui_->ShowMenu(HEADERS, ITEMS, 3, false,
-                          std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                    std::placeholders::_1, std::placeholders::_2)));
+                          [this](int key, bool visible) { return ui_->KeyHandler(key, visible); }));
 }
 
 TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenu_TimedOut) {
@@ -480,9 +478,9 @@ TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenu_TimedOut_TextWasEverVisible) {
       KeyCode::DOWN,
       KeyCode::ENTER,
   });
-  ASSERT_EQ(4u, ui_->ShowMenu(HEADERS, ITEMS, 3, true,
-                              std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+  ASSERT_EQ(4u, ui_->ShowMenu(HEADERS, ITEMS, 3, true, [this](int key, bool visible) {
+    return ui_->KeyHandler(key, visible);
+  }));
 }
 
 TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenuWithInterrupt) {
@@ -500,8 +498,7 @@ TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenuWithInterrupt) {
   ui_->InterruptKey();
   ASSERT_EQ(static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED),
             ui_->ShowMenu(HEADERS, ITEMS, 3, true,
-                          std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                    std::placeholders::_1, std::placeholders::_2)));
+                          [this](int key, bool visible) { return ui_->KeyHandler(key, visible); }));
 
   ui_->SetKeyBuffer({
       KeyCode::UP,
@@ -513,8 +510,7 @@ TEST_F(DISABLED_ScreenRecoveryUITest, ShowMenuWithInterrupt) {
   });
   ASSERT_EQ(static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED),
             ui_->ShowMenu(HEADERS, ITEMS, 0, true,
-                          std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                    std::placeholders::_1, std::placeholders::_2)));
+                          [this](int key, bool visible) { return ui_->KeyHandler(key, visible); }));
 }
 
 TEST_F(DISABLED_ScreenRecoveryUITest, LoadAnimation) {
