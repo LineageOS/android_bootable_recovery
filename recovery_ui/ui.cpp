@@ -27,6 +27,7 @@
 #include <unistd.h>
 
 #include <chrono>
+#include <functional>
 #include <string>
 #include <thread>
 
@@ -158,13 +159,13 @@ bool RecoveryUI::InitScreensaver() {
 }
 
 bool RecoveryUI::Init(const std::string& /* locale */) {
-  ev_init([this](int fd, uint32_t epevents) { return this->OnInputEvent(fd, epevents); },
+  ev_init(std::bind(&RecoveryUI::OnInputEvent, this, std::placeholders::_1, std::placeholders::_2),
           touch_screen_allowed_);
 
-  ev_iterate_available_keys([this](int key_code) { return this->OnKeyDetected(key_code); });
+  ev_iterate_available_keys(std::bind(&RecoveryUI::OnKeyDetected, this, std::placeholders::_1));
 
   if (touch_screen_allowed_) {
-    ev_iterate_touch_inputs([this](int key_code) { return this->OnKeyDetected(key_code); });
+    ev_iterate_touch_inputs(std::bind(&RecoveryUI::OnKeyDetected, this, std::placeholders::_1));
 
     // Parse /proc/cmdline to determine if it's booting into recovery with a bootreason of
     // "recovery_ui". This specific reason is set by some (wear) bootloaders, to allow an easier way
