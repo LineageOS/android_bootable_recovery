@@ -22,6 +22,7 @@
 #include <string.h>
 
 #include <algorithm>
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -214,12 +215,11 @@ int verify_file(VerifierInterface* package, const std::vector<Certificate>& keys
   std::vector<HasherUpdateCallback> hashers;
   if (need_sha1) {
     hashers.emplace_back(
-        [&sha1_ctx](const uint8_t* data, size_t len) { return SHA1_Update(&sha1_ctx, data, len); });
+        std::bind(&SHA1_Update, &sha1_ctx, std::placeholders::_1, std::placeholders::_2));
   }
   if (need_sha256) {
-    hashers.emplace_back([&sha256_ctx](const uint8_t* data, size_t len) {
-      return SHA256_Update(&sha256_ctx, data, len);
-    });
+    hashers.emplace_back(
+        std::bind(&SHA256_Update, &sha256_ctx, std::placeholders::_1, std::placeholders::_2));
   }
 
   double frac = -1.0;

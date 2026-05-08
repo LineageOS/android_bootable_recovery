@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <unistd.h>
 
+#include <functional>
 #include <string>
 #include <vector>
 

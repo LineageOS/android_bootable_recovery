@@ -160,7 +160,7 @@ static bool yes_no(Device* device, const char* question1, const char* question2)
 
   size_t chosen_item = device->GetUI()->ShowMenu(
       headers, items, 0, true,
-      [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+      std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
   return (chosen_item == 1);
 }
 
@@ -170,7 +170,7 @@ static bool ask_to_wipe_data(Device* device) {
 
   size_t chosen_item = device->GetUI()->ShowPromptWipeDataConfirmationMenu(
       headers, items,
-      [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+      std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
 
   return (chosen_item == 1);
 }
@@ -190,7 +190,7 @@ static bool ask_to_cancel_ota(Device* device) {
   // clang-format on
   size_t chosen_item = device->GetUI()->ShowMenu(
       headers, items, 0, true,
-      [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+      std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
   return (chosen_item == 1);
 }
 
@@ -217,7 +217,7 @@ static InstallResult prompt_and_wipe_data(Device* device) {
   for (;;) {
     size_t chosen_item = device->GetUI()->ShowPromptWipeDataMenu(
         wipe_data_menu_headers, wipe_data_menu_items,
-        [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
     // If ShowMenu() returned RecoveryUI::KeyError::INTERRUPTED, WaitKey() was interrupted.
     if (chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED)) {
       return INSTALL_KEY_INTERRUPTED;
@@ -275,7 +275,7 @@ static void choose_recovery_file(Device* device) {
   while (true) {
     chosen_item = device->GetUI()->ShowMenu(
         headers, entries, chosen_item, true,
-        [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
 
     // Handle WaitKey() interrupt.
     if (chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED)) {
@@ -369,7 +369,7 @@ static bool AskToReboot(Device* device, Device::BuiltinAction chosen_action) {
 
   size_t chosen_item = device->GetUI()->ShowMenu(
       headers, items, 0, true /* menu_only */,
-      [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+      std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
 
   return (chosen_item == 1);
 }
@@ -412,7 +412,7 @@ static Device::BuiltinAction PromptAndWait(Device* device, InstallResult status)
 
     size_t chosen_item = ui->ShowMenu(
         headers, device->GetMenuItems(), 0, false,
-        [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
     // Handle Interrupt key
     if (chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED)) {
       return Device::KEY_INTERRUPTED;
@@ -788,7 +788,8 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
         LOG(INFO) << "Installing package " << update_package << " with fuse";
         status = InstallWithFuseFromPath(update_package, device);
       } else if (auto memory_package = Package::CreateMemoryPackage(
-                     update_package, [ui](float progress) { return ui->SetProgress(progress); });
+                     update_package,
+                     std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
                  memory_package != nullptr) {
         status = InstallPackage(memory_package.get(), update_package, should_wipe_cache,
                                 retry_count, device);

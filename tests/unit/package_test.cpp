@@ -16,6 +16,7 @@
 
 #include <stdio.h>
 
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -88,9 +89,8 @@ TEST_F(PackageTest, UpdateHashAtOffset_sha1_hash) {
   for (const auto& package : packages_) {
     SHA_CTX ctx;
     SHA1_Init(&ctx);
-    std::vector<HasherUpdateCallback> hashers{ [&ctx](const uint8_t* data, size_t len) {
-      return SHA1_Update(&ctx, data, len);
-    } };
+    std::vector<HasherUpdateCallback> hashers{ std::bind(&SHA1_Update, &ctx, std::placeholders::_1,
+                                                         std::placeholders::_2) };
     package->UpdateHashAtOffset(hashers, 0, hash_size);
 
     std::vector<uint8_t> calculated_sha(SHA_DIGEST_LENGTH);

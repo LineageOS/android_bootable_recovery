@@ -25,6 +25,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -92,7 +93,7 @@ static std::string BrowseDirectory(const std::string& path, Device* device, Reco
   while (true) {
     chosen_item = ui->ShowMenu(
         headers, entries, chosen_item, true,
-        [device](int key, bool visible) { return device->HandleMenuKey(key, visible); });
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
 
     // Return if WaitKey() was interrupted.
     if (chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED)) {
@@ -180,8 +181,9 @@ InstallResult InstallWithFuseFromPath(std::string_view path, Device* device) {
         break;
       }
     }
-    auto package = Package::CreateFilePackage(
-        FUSE_SIDELOAD_HOST_PATHNAME, [ui](float progress) { return ui->SetProgress(progress); });
+    auto package =
+        Package::CreateFilePackage(FUSE_SIDELOAD_HOST_PATHNAME,
+                                   std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
     result = InstallPackage(package.get(), FUSE_SIDELOAD_HOST_PATHNAME, false, 0 /* retry_count */,
                             device);
     break;
