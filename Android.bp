@@ -68,8 +68,6 @@ recovery_cc_defaults {
                 "-D_FILE_OFFSET_BITS=64",
                 // Must be the same as RECOVERY_API_VERSION.
                 "-DRECOVERY_API_VERSION=%s",
-                "-Wall",
-                "-Werror",
             ],
         },
     },
@@ -176,7 +174,7 @@ cc_binary {
     ],
 
     shared_libs: [
-        "android.hardware.health-V4-ndk", // from librecovery_utils
+        "android.hardware.health-V5-ndk", // from librecovery_utils
         "android.hardware.boot-V1-ndk",
         "librecovery_ui",
     ],

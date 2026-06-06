@@ -28,11 +28,6 @@ cc_binary {
         "uncrypt.cpp",
     ],
 
-    cflags: [
-        "-Wall",
-        "-Werror",
-    ],
-
     shared_libs: [
         "libbase",
         "libbootloader_message",

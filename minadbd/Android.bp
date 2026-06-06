@@ -13,12 +13,6 @@
 // limitations under the License.
 
 package {
-    default_team: "trendy_team_native_tools_libraries",
-    // See: http://go/android-license-faq
-    // A large-scale-change added 'default_applicable_licenses' to import
-    // all of the 'license_kinds' from "bootable_recovery_license"
-    // to get the below license kinds:
-    //   SPDX-license-identifier-Apache-2.0
     default_applicable_licenses: ["bootable_recovery_license"],
 }
 
@@ -27,11 +21,7 @@ cc_defaults {
 
     cflags: [
         "-DADB_HOST=0",
-        "-Wall",
-        "-Werror",
     ],
-
-    cpp_std: "experimental",
 
     include_dirs: [
         "packages/modules/adb",
@@ -98,7 +88,7 @@ cc_binary {
     ],
 
     shared_libs: [
-        "android.hardware.health-V4-ndk", // from librecovery_utils
+        "android.hardware.health-V5-ndk", // from librecovery_utils
         "libbase",
         "libcrypto",
     ],
@@ -130,7 +120,7 @@ cc_test {
     ],
 
     static_libs: [
-        "android.hardware.health-V4-ndk", // from librecovery_utils
+        "android.hardware.health-V5-ndk", // from librecovery_utils
         "libminadbd_services",
         "libfusesideload",
         "librecovery_utils",

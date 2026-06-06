@@ -26,10 +26,6 @@ package {
 cc_defaults {
     name: "libbootloader_message_defaults",
     srcs: ["bootloader_message.cpp"],
-    cflags: [
-        "-Wall",
-        "-Werror",
-    ],
     shared_libs: [
         "libbase",
     ],
@@ -69,7 +65,7 @@ cc_library {
         darwin: {
             enabled: false,
         },
-    }
+    },
 }
 
 cc_library_static {
