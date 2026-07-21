@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2015 The Android Open Source Project
+ * Copyright (C) 2015-2026 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -62,13 +62,13 @@ void Device::ResetUI(RecoveryUI* ui) {
 }
 
 void Device::RemoveMenuItemForAction(Device::BuiltinAction action) {
-  g_menu_actions.erase(
-      std::remove_if(g_menu_actions.begin(), g_menu_actions.end(),
-                     [action](const auto& entry) { return entry.second == action; }));
-  CHECK(!g_menu_actions.empty());
+  if (std::erase_if(g_menu_actions,
+                    [action](const auto& entry) { return entry.second == action; }) > 0) {
+    CHECK(!g_menu_actions.empty());
 
-  // Re-populate the menu items.
-  PopulateMenuItems();
+    // Re-populate the menu items.
+    PopulateMenuItems();
+  }
 }
 
 const std::vector<std::string>& Device::GetMenuItems() {
