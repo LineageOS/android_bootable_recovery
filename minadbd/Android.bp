@@ -23,8 +23,8 @@ cc_defaults {
         "-DADB_HOST=0",
     ],
 
-    include_dirs: [
-        "packages/modules/adb",
+    static_libs: [
+        "libadb_sysdeps",
     ],
 
     header_libs: [
