@@ -129,6 +129,17 @@ struct misc_control_message {
   uint8_t reserved[51];
 } __attribute__((packed));
 
+// Holds a subset of info used to manage DSU mode GSI installation
+// This is used to enable 'fastboot gsi' command to work in bootloader mode
+struct misc_gsi_message {
+  uint8_t version;
+  uint32_t magic;
+  uint8_t status;
+  uint8_t attempt;
+  char active_slot[33];
+  uint8_t reserved[24];
+} __attribute__((packed));
+
 #define MISC_VIRTUAL_AB_MESSAGE_VERSION 2
 #define MISC_VIRTUAL_AB_MAGIC_HEADER 0x56740AB0
 
@@ -154,6 +165,9 @@ struct misc_control_message {
 #define MISC_CONTROL_MAGIC_HEADER 0x736d6f72
 #define MISC_CONTROL_16KB_BEFORE 0x1
 
+#define MISC_GSI_MESSAGE_VERSION 1
+#define MISC_GSI_MAGIC_HEADER 0x6d677369  // mgsi
+
 #if (__STDC_VERSION__ >= 201112L) || defined(__cplusplus)
 static_assert(sizeof(struct misc_virtual_ab_message) == 64,
               "struct misc_virtual_ab_message has wrong size");
@@ -163,6 +177,7 @@ static_assert(sizeof(struct misc_kcmdline_message) == 64,
               "struct misc_kcmdline_message has wrong size");
 static_assert(sizeof(struct misc_control_message) == 64,
               "struct misc_control_message has wrong size");
+static_assert(sizeof(struct misc_gsi_message) == 64, "struct misc_gsi_message has wrong size");
 #endif
 
 // This struct is not meant to be used directly, rather, it is to make
@@ -172,6 +187,7 @@ struct misc_system_space_layout {
   misc_memtag_message memtag_message;
   misc_kcmdline_message kcmdline_message;
   misc_control_message control_message;
+  misc_gsi_message gsi_message;
 } __attribute__((packed));
 
 #if (__STDC_VERSION__ >= 201112L) || defined(__cplusplus)

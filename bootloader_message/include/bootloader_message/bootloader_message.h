@@ -96,6 +96,10 @@ bool WriteMiscKcmdlineMessage(const misc_kcmdline_message& message, std::string*
 bool ReadMiscControlMessage(misc_control_message* message, std::string* err);
 bool WriteMiscControlMessage(const misc_control_message& message, std::string* err);
 
+// Read or write the gsi message from system space in /misc.
+bool ReadMiscGsiMessage(misc_gsi_message* message, std::string* err);
+bool WriteMiscGsiMessage(const misc_gsi_message& message, std::string* err);
+
 // Check reserved system space.
 bool CheckReservedSystemSpaceEmpty(bool* empty, std::string* err);
 
