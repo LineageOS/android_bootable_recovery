@@ -39,6 +39,8 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
+#include <algorithm>
+
 using android::base::StringPrintf;
 
 namespace android {
