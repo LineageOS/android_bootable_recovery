@@ -344,6 +344,16 @@ bool WriteMiscControlMessage(const misc_control_message& message, std::string* e
                                        offsetof(misc_system_space_layout, control_message), err);
 }
 
+bool ReadMiscGsiMessage(misc_gsi_message* message, std::string* err) {
+  return ReadMiscPartitionSystemSpace(message, sizeof(*message),
+                                      offsetof(misc_system_space_layout, gsi_message), err);
+}
+
+bool WriteMiscGsiMessage(const misc_gsi_message& message, std::string* err) {
+  return WriteMiscPartitionSystemSpace(&message, sizeof(message),
+                                       offsetof(misc_system_space_layout, gsi_message), err);
+}
+
 bool CheckReservedSystemSpaceEmpty(bool* empty, std::string* err) {
   constexpr size_t kReservedSize = SYSTEM_SPACE_SIZE_IN_MISC - sizeof(misc_system_space_layout);
 

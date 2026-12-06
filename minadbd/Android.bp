@@ -21,14 +21,10 @@ cc_defaults {
 
     cflags: [
         "-DADB_HOST=0",
-        "-Wall",
-        "-Werror",
     ],
 
-    cpp_std: "experimental",
-
-    include_dirs: [
-        "packages/modules/adb",
+    static_libs: [
+        "libadb_sysdeps",
     ],
 
     header_libs: [

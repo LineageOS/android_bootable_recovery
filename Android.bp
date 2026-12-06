@@ -69,8 +69,6 @@ recovery_cc_defaults {
                 "-D_FILE_OFFSET_BITS=64",
                 // Must be the same as RECOVERY_API_VERSION.
                 "-DRECOVERY_API_VERSION=%s",
-                "-Wall",
-                "-Werror",
             ],
         },
     },

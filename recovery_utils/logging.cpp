@@ -142,7 +142,7 @@ void rotate_logs(const char* last_log_file, const char* last_kmsg_file) {
   rotated = true;
 
   for (int i = KEEP_LOG_COUNT - 1; i >= 0; --i) {
-    std::string old_log = android::base::StringPrintf("%s", last_log_file);
+    std::string old_log = last_log_file;
     if (i > 0) {
       old_log += "." + std::to_string(i);
     }
@@ -150,7 +150,7 @@ void rotate_logs(const char* last_log_file, const char* last_kmsg_file) {
     // Ignore errors if old_log doesn't exist.
     rename(old_log.c_str(), new_log.c_str());
 
-    std::string old_kmsg = android::base::StringPrintf("%s", last_kmsg_file);
+    std::string old_kmsg = last_kmsg_file;
     if (i > 0) {
       old_kmsg += "." + std::to_string(i);
     }

@@ -91,7 +91,7 @@ int main(int argc, char** argv) {
 
   minadbd_net_init();
 
-  VLOG(ADB) << "Event loop starting";
+  DLOG(ADB) << "Event loop starting";
   fdevent_loop();
 
   return 0;
